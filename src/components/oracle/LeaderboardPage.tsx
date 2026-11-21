@@ -53,12 +53,7 @@ export function LeaderboardPage() {
 
   return (
     <div className="theme-ink oracle-page">
-      <SiteNav
-        paid
-        promo={false}
-        onAccount={() => setAccountOpen(true)}
-        onUpgrade={() => undefined}
-      />
+      <SiteNav onAccount={() => setAccountOpen(true)} />
       <main className="pt-[76px]">
         <section className="oracle-board theme-ink py-12 md:py-16 min-h-[70vh]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -90,10 +85,7 @@ export function LeaderboardPage() {
                   A day is 00:00 to 23:59. The week is Monday 00:00 to Sunday 23:59. The month is
                   the 1st at 00:00 to the last day at 23:59. Times are WAT.
                 </li>
-                <li>
-                  Only paying students are ranked. During the free period through 20 Nov, every
-                  signed-in student is included. Anyone can view the board.
-                </li>
+                <li>Every signed-in student is ranked. Anyone can view the board.</li>
                 <li>
                   <strong>Points = average × 10 + net improvement × 4 + days × 15.</strong>
                 </li>
@@ -231,15 +223,7 @@ export function LeaderboardPage() {
           </div>
         </section>
       </main>
-      <AccountDialog
-        open={accountOpen}
-        onClose={() => setAccountOpen(false)}
-        paid={false}
-        promo={false}
-        premiumUntil=""
-        usageText=""
-        courseUsageText=""
-      />
+      <AccountDialog open={accountOpen} onClose={() => setAccountOpen(false)} />
     </div>
   );
 }

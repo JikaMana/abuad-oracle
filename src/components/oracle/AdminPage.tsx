@@ -6,8 +6,6 @@ import { ADMIN_EMAIL } from "@/lib/oracle/types";
 
 type AdminData = {
   accounts: number;
-  paidNow: number;
-  revenueNaira: number;
   tests: number;
   activeToday: number;
   testsToday: number;
@@ -17,14 +15,10 @@ type AdminData = {
   truncated?: boolean;
   scoresTruncated?: boolean;
   promo?: { active?: boolean; until?: string };
-  priceNaira?: number;
   profiles?: number;
   newThisWeek?: number;
-  pendingPayments?: number;
-  groqKeys?: number;
   courses?: { course: string; tests: number; average: number }[];
-  recentAccounts?: { email: string; joined?: string; paid?: boolean }[];
-  recentPayments?: { email: string; amount?: number; status?: string; at?: string }[];
+  recentAccounts?: { email: string; joined?: string }[];
   prize?: {
     lastWeek?: { name?: string; points?: number; average?: number; tests?: number; code?: string };
     thisWeek?: { name?: string; points?: number; average?: number; tests?: number; code?: string };
@@ -32,18 +26,28 @@ type AdminData = {
   };
 };
 
-function naira(value: number) {
-  return `₦${Number(value || 0).toLocaleString("en-NG")}`;
-}
-
 function when(iso?: string) {
   if (!iso) return "—";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Lagos" });
+  return date.toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Africa/Lagos",
+  });
 }
 
-function PrizeBlock({ title, prize, empty }: { title: string; prize?: { name?: string; points?: number; average?: number; tests?: number; code?: string }; empty: string }) {
+function PrizeBlock({
+  title,
+  prize,
+  empty,
+}: {
+  title: string;
+  prize?: { name?: string; points?: number; average?: number; tests?: number; code?: string };
+  empty: string;
+}) {
   const [copied, setCopied] = useState(false);
   if (!prize) return <p>{title}: nobody yet.</p>;
   return (
@@ -123,7 +127,9 @@ export function AdminPage() {
         {!data ? (
           <section className="oracle-admin-gate">
             <p className="eyebrow text-clay">Exam Oracle</p>
-            <h1 className="font-display text-3xl font-bold">{error ? "Not available" : "Checking your account"}</h1>
+            <h1 className="font-display text-3xl font-bold">
+              {error ? "Not available" : "Checking your account"}
+            </h1>
             <p>{error || "Using the sign-in already saved in this browser."}</p>
             {error && !auth.user ? (
               <p className="mt-4">
@@ -136,14 +142,18 @@ export function AdminPage() {
         ) : (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <p className="eyebrow text-clay mb-3">Private</p>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold text-white">Admin dashboard</h1>
-            <p className="text-white/55 text-sm mt-3 max-w-2xl">Live counts from sign-ins, payments and completed tests. Times are Lagos.</p>
+            <h1 className="font-display text-3xl sm:text-5xl font-bold text-white">
+              Admin dashboard
+            </h1>
+            <p className="text-white/55 text-sm mt-3 max-w-2xl">
+              Live counts from sign-ins and completed tests. Times are Lagos.
+            </p>
             <p className="oracle-admin-note mt-3">
               {[
                 data.authNote,
                 data.truncated ? "Account count stops at 3,000." : "",
                 data.scoresTruncated ? "Practice figures use the latest 800 scored tests." : "",
-                `${data.promo?.active ? "Free access is on until " : "Free access ended "}${data.promo?.until || ""}. Paid access is ${naira(data.priceNaira || 1000)}. ${data.profiles || 0} student profiles. ${data.newThisWeek || 0} new accounts this week. ${data.pendingPayments || 0} payments still pending. ${data.groqKeys || 0} Groq keys connected.`,
+                `Free access is ${data.promo?.active ? "available" : "scheduled"} through ${data.promo?.until || "the end of this semester"}. ${data.profiles || 0} student profiles. ${data.newThisWeek || 0} new accounts this week.`,
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -151,8 +161,6 @@ export function AdminPage() {
             <div className="oracle-admin-stats">
               {[
                 ["Accounts", data.accounts],
-                ["Paid access now", data.paidNow],
-                ["Revenue", naira(data.revenueNaira)],
                 ["Completed tests", data.tests],
                 ["Active today", data.activeToday],
                 ["Tests today", data.testsToday],
@@ -166,33 +174,55 @@ export function AdminPage() {
               ))}
             </div>
             <div className="oracle-admin-tabs oracle-board-tabs" role="tablist">
-              {["prizes", "courses", "accounts", "payments"].map((name) => (
-                <button key={name} type="button" className={tab === name ? "is-active" : ""} onClick={() => setTab(name)}>
+              {["prizes", "courses", "accounts"].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={tab === name ? "is-active" : ""}
+                  onClick={() => setTab(name)}
+                >
                   {name[0].toUpperCase() + name.slice(1)}
                 </button>
               ))}
             </div>
             <div className="oracle-admin-panels">
-              <article className={`oracle-admin-panel${tab === "prizes" ? " is-active" : ""}`} data-admin-panel="prizes">
+              <article
+                className={`oracle-admin-panel${tab === "prizes" ? " is-active" : ""}`}
+                data-admin-panel="prizes"
+              >
                 <p className="eyebrow text-clay">Prizes</p>
                 <PrizeBlock title="Last week's winner" prize={data.prize?.lastWeek} empty="" />
-                <PrizeBlock title="This week, still locked" prize={data.prize?.thisWeek} empty="No code yet. It stays locked until Monday 00:00, including for this leader." />
+                <PrizeBlock
+                  title="This week, still locked"
+                  prize={data.prize?.thisWeek}
+                  empty="No code yet. It stays locked until Monday 00:00, including for this leader."
+                />
                 <PrizeBlock title="This month's leader" prize={data.prize?.thisMonth} empty="" />
               </article>
-              <article className={`oracle-admin-panel${tab === "courses" ? " is-active" : ""}`} data-admin-panel="courses">
+              <article
+                className={`oracle-admin-panel${tab === "courses" ? " is-active" : ""}`}
+                data-admin-panel="courses"
+              >
                 <p className="eyebrow text-clay">Practice</p>
                 <h2>Tests by course</h2>
                 {(data.courses || []).map((course) => (
                   <div className="oracle-admin-course" key={course.course}>
                     <span>{course.course}</span>
-                    <i style={{ width: `${Math.max(8, Math.round((course.tests / Math.max(...(data.courses || []).map((item) => item.tests), 1)) * 100))}%` }} />
+                    <i
+                      style={{
+                        width: `${Math.max(8, Math.round((course.tests / Math.max(...(data.courses || []).map((item) => item.tests), 1)) * 100))}%`,
+                      }}
+                    />
                     <b>
                       {course.tests} · {course.average}%
                     </b>
                   </div>
                 ))}
               </article>
-              <article className={`oracle-admin-panel${tab === "accounts" ? " is-active" : ""}`} data-admin-panel="accounts">
+              <article
+                className={`oracle-admin-panel${tab === "accounts" ? " is-active" : ""}`}
+                data-admin-panel="accounts"
+              >
                 <p className="eyebrow text-clay">Sign-ins</p>
                 <h2>Newest accounts</h2>
                 <div className="oracle-table-wrap">
@@ -201,7 +231,6 @@ export function AdminPage() {
                       <tr>
                         <th>Email</th>
                         <th>Joined</th>
-                        <th>Access</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -209,33 +238,6 @@ export function AdminPage() {
                         <tr key={account.email}>
                           <td>{account.email}</td>
                           <td>{when(account.joined)}</td>
-                          <td>{account.paid ? "Paid" : "Free"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </article>
-              <article className={`oracle-admin-panel${tab === "payments" ? " is-active" : ""}`} data-admin-panel="payments">
-                <p className="eyebrow text-clay">Paystack</p>
-                <h2>Recent payments</h2>
-                <div className="oracle-table-wrap">
-                  <table className="oracle-table w-full">
-                    <thead>
-                      <tr>
-                        <th>Email</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {(data.recentPayments || []).map((payment) => (
-                        <tr key={`${payment.email}-${payment.at}`}>
-                          <td>{payment.email}</td>
-                          <td>{naira(payment.amount || 0)}</td>
-                          <td>
-                            {payment.status} · {when(payment.at)}
-                          </td>
                         </tr>
                       ))}
                     </tbody>

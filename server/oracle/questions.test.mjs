@@ -3,14 +3,20 @@ import assert from "node:assert/strict";
 import { COURSES } from "./courses.mjs";
 import { promoActive, promoUntilDate } from "./account.mjs";
 import { handleGenerate } from "./generate.mjs";
-import { PAST_QUESTIONS, pickLocalQuestions, similarPrompt, alignQuestion, answerFromExplanation } from "./questions.mjs";
+import {
+  PAST_QUESTIONS,
+  pickLocalQuestions,
+  similarPrompt,
+  alignQuestion,
+  answerFromExplanation,
+} from "./questions.mjs";
 import { groqKeys } from "./groq.mjs";
 
-test("promo runs through 20 November 2026 Lagos time", () => {
+test("free access runs through 30 December 2026 Lagos time", () => {
   delete process.env.ORACLE_FREE_UNTIL;
-  assert.equal(promoUntilDate(), "2026-11-20");
-  assert.equal(promoActive(Date.parse("2026-11-20T22:59:59Z")), true);
-  assert.equal(promoActive(Date.parse("2026-11-20T23:00:00Z")), false);
+  assert.equal(promoUntilDate(), "2026-12-30");
+  assert.equal(promoActive(Date.parse("2026-12-30T22:59:59Z")), true);
+  assert.equal(promoActive(Date.parse("2026-12-30T23:00:00Z")), false);
 });
 
 test("the saved option is the one the explanation verifies", () => {
@@ -24,7 +30,10 @@ test("the saved option is the one the explanation verifies", () => {
     ],
   });
   assert.equal(acceleration.answer, 1);
-  assert.equal(acceleration.steps.some((step) => /wait|option index/i.test(step)), false);
+  assert.equal(
+    acceleration.steps.some((step) => /wait|option index/i.test(step)),
+    false,
+  );
   assert.match(acceleration.steps.at(-1), /4 m\/s\^2/);
 
   const series = answerFromExplanation({
@@ -36,7 +45,10 @@ test("the saved option is the one the explanation verifies", () => {
     ],
   });
   assert.equal(series.answer, 0);
-  assert.equal(series.steps.some((step) => /answer index/i.test(step)), false);
+  assert.equal(
+    series.steps.some((step) => /answer index/i.test(step)),
+    false,
+  );
 
   assert.equal(
     answerFromExplanation({

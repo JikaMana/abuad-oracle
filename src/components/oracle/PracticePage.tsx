@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CreditCard, Play, Trophy, X } from "lucide-react";
-import { verifyPayment } from "@/lib/oracle/api";
+import { ArrowRight, Play, Trophy, X } from "lucide-react";
 import { usePractice } from "@/lib/oracle/use-practice";
 import type { SavedTest } from "@/lib/oracle/types";
 import { AccountDialog } from "./AccountDialog";
@@ -56,34 +55,7 @@ export function PracticePage() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [practice.phase]);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const reference = params.get("reference") || params.get("trxref");
-    if (
-      params.get("payment") !== "paystack" ||
-      !reference ||
-      !practice.auth.confirmed ||
-      !practice.auth.user
-    )
-      return;
-    practice.auth.getToken().then(async (token) => {
-      if (!token) return;
-      await verifyPayment(token, reference).catch(() => undefined);
-      window.history.replaceState({}, "", window.location.pathname);
-      practice.refreshConfig().catch(() => undefined);
-    });
-  }, [practice.auth.confirmed, practice.auth.user]);
-
-  const promoUntil = practice.config?.promoUntil
-    ? new Date(`${practice.config.promoUntil}T00:00:00`).toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
-    : "20 November 2026";
-  const quota = practice.paid
-    ? "Paid access. Up to 60 questions in a test."
-    : `${practice.remaining} free questions left in this course today.`;
+  const quota = `Up to ${practice.maxCount} questions in this test.`;
 
   function closeWelcome() {
     localStorage.setItem("oracle_welcome_seen_v2", "true");
@@ -95,12 +67,7 @@ export function PracticePage() {
       <a className="abuad-skip" href="#setup">
         Skip to practice room
       </a>
-      <SiteNav
-        paid={practice.paid}
-        promo={Boolean(practice.config?.sitewidePremium)}
-        onAccount={() => setAccountOpen(true)}
-        onUpgrade={() => document.getElementById("upgrade")?.scrollIntoView({ behavior: "smooth" })}
-      />
+      <SiteNav onAccount={() => setAccountOpen(true)} />
       <main>
         <section className="oracle-intro pt-[76px]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
@@ -173,39 +140,6 @@ export function PracticePage() {
           </div>
         </section>
 
-        {practice.paid && !practice.config?.sitewidePremium ? null : (
-          <section id="upgrade" className="oracle-upgrade">
-            <div className="oracle-upgrade-inner">
-              <div>
-                <p className="eyebrow">Paid access · One semester</p>
-                <h2>More room to practise.</h2>
-                <p id="upgrade-copy">
-                  Full access is free through {promoUntil}. After that, the free plan is 10
-                  questions per course across up to 3 courses a day. Paid access is ₦1,000 for six
-                  months.
-                </p>
-              </div>
-              <div className="oracle-upgrade-action">
-                <strong>
-                  ₦1,000 <small>/ semester</small>
-                </strong>
-                <p>
-                  This payment helps keep the service running. Pay with Paystack. Access stays on
-                  your account for six months.
-                </p>
-                <button
-                  type="button"
-                  className="btn btn-clay px-6 py-3.5"
-                  onClick={() => setAccountOpen(true)}
-                >
-                  <CreditCard aria-hidden="true" />
-                  {practice.paid ? "Premium access active" : "Get paid access · ₦1,000"}
-                </button>
-              </div>
-            </div>
-          </section>
-        )}
-
         <section id="setup" className="oracle-workspace py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="oracle-section-heading">
@@ -215,13 +149,7 @@ export function PracticePage() {
                   Build your test
                 </h2>
               </div>
-              <span className="or-plan-badge">
-                {practice.config?.sitewidePremium
-                  ? "Free through this semester"
-                  : practice.paid
-                    ? "Premium"
-                    : "Free plan"}
-              </span>
+              <span className="or-plan-badge">Free through this semester</span>
             </div>
             {practice.notice ? (
               <div className="oracle-notice" role="status">
@@ -441,24 +369,14 @@ export function PracticePage() {
       <footer className="theme-ink2 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between gap-4 text-xs text-white/45">
           <span>Burhan Tutors · Exam Oracle</span>
-          <a href="#upgrade" className="hover:text-white">
-            Upgrade to paid access
-          </a>
+          <span>Free through this semester</span>
           <Link to="/" className="hover:text-white">
             Back to academy
           </Link>
         </div>
       </footer>
 
-      <AccountDialog
-        open={accountOpen}
-        onClose={() => setAccountOpen(false)}
-        paid={practice.paid}
-        promo={Boolean(practice.config?.sitewidePremium)}
-        premiumUntil={practice.premiumUntil}
-        usageText={practice.usageText}
-        courseUsageText={practice.courseUsageText}
-      />
+      <AccountDialog open={accountOpen} onClose={() => setAccountOpen(false)} />
 
       {welcome !== null ? (
         <dialog ref={welcomeRef} className="oracle-welcome">
@@ -519,7 +437,7 @@ export function PracticePage() {
               Register for live classes and never miss this type of question again.
             </p>
             <Link className="btn btn-clay w-full py-3.5 mt-6" to="/" hash="fees">
-              See plans and register
+              See free access details
             </Link>
           </div>
         </div>

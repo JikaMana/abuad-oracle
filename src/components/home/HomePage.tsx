@@ -36,7 +36,7 @@ export function HomePage() {
           </Link>
           <nav className="abuad-nav" aria-label="Page navigation">
             <a href="#oracle">Exam Oracle</a>
-            <a href="#fees">Offer</a>
+            <a href="#fees">Free access</a>
             <a href="#courses">Tutorials</a>
           </nav>
           <Link className="btn btn-clay abuad-header-cta" to="/exam-oracle">
@@ -180,9 +180,9 @@ export function HomePage() {
 
         <section id="fees" className="abuad-oracle-offer">
           <div>
-            <p className="eyebrow">Current Exam Oracle offer</p>
-            <h2>Start practising for less.</h2>
-            <p>Get Exam Oracle access at the current offer price.</p>
+            <p className="eyebrow">Free through this semester</p>
+            <h2>Full access, free.</h2>
+            <p>Practise with Exam Oracle at no cost through this semester.</p>
           </div>
           <div className="abuad-oracle-offer-price">
             <Link className="btn btn-clay" to="/exam-oracle">
@@ -219,7 +219,7 @@ export function HomePage() {
             ))}
           </div>
           <div className="abuad-course-footer">
-            <span>One course at a time, or a plan that covers more.</span>
+            <span>Choose a course and tell us what you are studying.</span>
             <a
               href="https://wa.me/2348165689362?text=Hello%20Burhan%20Tutors%2C%20I%E2%80%99m%20an%20ABUAD%20100-level%20student."
               target="_blank"
@@ -227,36 +227,6 @@ export function HomePage() {
             >
               Tell us what you’re taking <ArrowRight aria-hidden="true" />
             </a>
-          </div>
-        </section>
-
-        <section id="course-fees" className="abuad-fees">
-          <div className="abuad-fees-copy">
-            <p className="eyebrow text-clay">Tutorial pricing</p>
-            <h2>Need live course support?</h2>
-            <p>
-              Tutorial fees are separate from Exam Oracle access. Ask about class schedules and
-              available course bundles.
-            </p>
-          </div>
-          <div className="abuad-fee-detail">
-            <span>ABUAD academic course</span>
-            <strong>
-              ₦5,000 <small>/ course, monthly</small>
-            </strong>
-            <div className="abuad-fee-actions">
-              <a className="btn btn-ink px-5 py-3" href="#course-fees">
-                See plans and details
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-              <a
-                href="https://wa.me/2348165689362?text=Hello%20Burhan%20Tutors%2C%20please%20help%20me%20choose%20an%20ABUAD%20100-level%20tutorial%20plan."
-                target="_blank"
-                rel="noopener"
-              >
-                Ask us on WhatsApp
-              </a>
-            </div>
           </div>
         </section>
       </main>

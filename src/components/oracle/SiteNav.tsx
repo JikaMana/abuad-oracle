@@ -3,25 +3,13 @@ import { UserRound } from "lucide-react";
 import { ADMIN_EMAIL } from "@/lib/oracle/types";
 import { useOracleAuth } from "@/lib/oracle/auth";
 
-export function SiteNav({
-  paid,
-  promo,
-  onAccount,
-  onUpgrade,
-}: {
-  paid: boolean;
-  promo: boolean;
-  onAccount: () => void;
-  onUpgrade: () => void;
-}) {
+export function SiteNav({ onAccount }: { onAccount: () => void }) {
   const { user, confirmed } = useOracleAuth();
   const label = user
     ? user.displayName || user.email || "Profile"
     : confirmed
       ? "Sign in"
       : "Account";
-  const hideCommerce = paid && !promo;
-
   return (
     <header className="nav-shell fixed top-0 left-0 w-full z-[65]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-3">
@@ -46,14 +34,9 @@ export function SiteNav({
             </Link>
           ) : null}
         </nav>
-        {hideCommerce ? null : (
-          <button type="button" className="btn btn-clay oracle-nav-upgrade" onClick={onUpgrade}>
-            <span className="oracle-nav-upgrade-full">
-              {promo ? "Free through 20 Nov" : "Go Premium"}
-            </span>
-            <span className="oracle-nav-upgrade-short">{promo ? "Free" : "Premium"}</span>
-          </button>
-        )}
+        <span className="hidden sm:block text-right text-xs leading-tight text-white/65">
+          Free through this semester
+        </span>
         <button
           type="button"
           className="oracle-account-trigger"

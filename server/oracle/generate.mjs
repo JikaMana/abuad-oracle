@@ -160,14 +160,14 @@ export async function handleGenerate(req, user) {
       return json(429, {
         code: "quota",
         used,
-        error: `You've used your ${FREE_DAILY} free ${input.course} questions for today. Come back tomorrow or upgrade for unlimited practice.`,
+        error: `You've used your ${FREE_DAILY} ${input.course} questions for today. Come back tomorrow to practise again.`,
       });
     }
     if (!dailyUsage[input.course] && activeCourseIds(dailyUsage).length >= FREE_COURSES_DAILY) {
       return json(429, {
         code: "subject_limit",
         subjectsUsed: activeCourseIds(dailyUsage).length,
-        error: `You've used all ${FREE_COURSES_DAILY} free courses for today. Upgrade or come back tomorrow.`,
+        error: `You've practised in all ${FREE_COURSES_DAILY} courses for today. Come back tomorrow to choose another course.`,
       });
     }
     allowed = Math.min(count, FREE_DAILY - used);

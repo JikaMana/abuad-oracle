@@ -2,26 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { authMessage, useOracleAuth } from "@/lib/oracle/auth";
-import { startPayment } from "@/lib/oracle/api";
 import { ADMIN_EMAIL } from "@/lib/oracle/types";
 
-export function AccountDialog({
-  open,
-  onClose,
-  paid,
-  promo,
-  premiumUntil,
-  usageText,
-  courseUsageText,
-}: {
-  open: boolean;
-  onClose: () => void;
-  paid: boolean;
-  promo: boolean;
-  premiumUntil: string;
-  usageText: string;
-  courseUsageText: string;
-}) {
+export function AccountDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const auth = useOracleAuth();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [email, setEmail] = useState("");
@@ -54,21 +37,6 @@ export function AccountDialog({
     }
   }
 
-  async function pay() {
-    setBusy(true);
-    setStatus("Opening secure Paystack checkout…");
-    try {
-      const token = await auth.getToken();
-      if (!token) throw new Error("Sign in to continue to Paystack.");
-      const url = await startPayment(token);
-      if (!url) throw new Error("Payment couldn't be started.");
-      window.location.assign(url);
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Payment couldn't be started.");
-      setBusy(false);
-    }
-  }
-
   const admin = auth.user?.email.toLowerCase() === ADMIN_EMAIL;
 
   return (
@@ -93,28 +61,8 @@ export function AccountDialog({
           </h2>
           <p className="or-account-email">{auth.user.email || "Signed in"}</p>
           <div className="oracle-profile-plan">
-            <span>
-              {promo ? "Free through this semester" : paid ? "Premium access" : "Free plan"}
-            </span>
-            <span>{premiumUntil}</span>
+            <span>Free through this semester</span>
           </div>
-          <p className="oracle-profile-usage">{usageText || "No paid practice recorded yet."}</p>
-          {courseUsageText ? (
-            <p className="oracle-profile-usage-courses">{courseUsageText}</p>
-          ) : null}
-          {paid ? null : (
-            <p className="oracle-profile-usage">This payment helps keep the service running.</p>
-          )}
-          {paid ? null : (
-            <button
-              type="button"
-              className="btn btn-clay w-full py-3 mt-4"
-              disabled={busy}
-              onClick={pay}
-            >
-              Get paid access · ₦1,000
-            </button>
-          )}
           <button
             type="button"
             className="oracle-text-button mt-5"
@@ -135,7 +83,7 @@ export function AccountDialog({
             Sign in or create an account
           </h2>
           <p className="oracle-account-copy">
-            Sign in to take tests, sync your results, and manage your access.
+            Sign in to take tests and sync your results across devices.
           </p>
           <div className="oracle-account-fields">
             <label htmlFor="account-email-input">Email address</label>
