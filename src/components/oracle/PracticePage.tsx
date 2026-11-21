@@ -217,7 +217,7 @@ export function PracticePage() {
               </div>
               <span className="or-plan-badge">
                 {practice.config?.sitewidePremium
-                  ? "Free through 20 Nov"
+                  ? "Free through this semester"
                   : practice.paid
                     ? "Premium"
                     : "Free plan"}

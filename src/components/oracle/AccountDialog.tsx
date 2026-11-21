@@ -72,8 +72,17 @@ export function AccountDialog({
   const admin = auth.user?.email.toLowerCase() === ADMIN_EMAIL;
 
   return (
-    <dialog ref={dialogRef} className="oracle-account-dialog" aria-labelledby="account-dialog-title">
-      <button type="button" className="oracle-register-close" aria-label="Close account dialog" onClick={onClose}>
+    <dialog
+      ref={dialogRef}
+      className="oracle-account-dialog"
+      aria-labelledby="account-dialog-title"
+    >
+      <button
+        type="button"
+        className="oracle-register-close"
+        aria-label="Close account dialog"
+        onClick={onClose}
+      >
         <X aria-hidden="true" />
       </button>
       {auth.user ? (
@@ -84,14 +93,25 @@ export function AccountDialog({
           </h2>
           <p className="or-account-email">{auth.user.email || "Signed in"}</p>
           <div className="oracle-profile-plan">
-            <span>{promo ? "Free through 20 Nov" : paid ? "Premium access" : "Free plan"}</span>
+            <span>
+              {promo ? "Free through this semester" : paid ? "Premium access" : "Free plan"}
+            </span>
             <span>{premiumUntil}</span>
           </div>
           <p className="oracle-profile-usage">{usageText || "No paid practice recorded yet."}</p>
-          {courseUsageText ? <p className="oracle-profile-usage-courses">{courseUsageText}</p> : null}
-          {paid ? null : <p className="oracle-profile-usage">This payment helps keep the service running.</p>}
+          {courseUsageText ? (
+            <p className="oracle-profile-usage-courses">{courseUsageText}</p>
+          ) : null}
           {paid ? null : (
-            <button type="button" className="btn btn-clay w-full py-3 mt-4" disabled={busy} onClick={pay}>
+            <p className="oracle-profile-usage">This payment helps keep the service running.</p>
+          )}
+          {paid ? null : (
+            <button
+              type="button"
+              className="btn btn-clay w-full py-3 mt-4"
+              disabled={busy}
+              onClick={pay}
+            >
               Get paid access · ₦1,000
             </button>
           )}
@@ -114,7 +134,9 @@ export function AccountDialog({
           <h2 id="account-dialog-title" className="font-display text-2xl font-bold text-ink mt-2">
             Sign in or create an account
           </h2>
-          <p className="oracle-account-copy">Sign in to take tests, sync your results, and manage your access.</p>
+          <p className="oracle-account-copy">
+            Sign in to take tests, sync your results, and manage your access.
+          </p>
           <div className="oracle-account-fields">
             <label htmlFor="account-email-input">Email address</label>
             <input
@@ -138,13 +160,28 @@ export function AccountDialog({
             />
           </div>
           <div className="or-account-actions">
-            <button type="button" className="btn btn-ink px-5" disabled={busy} onClick={() => run(() => auth.signInEmail(email, password), "Signed in.")}>
+            <button
+              type="button"
+              className="btn btn-ink px-5"
+              disabled={busy}
+              onClick={() => run(() => auth.signInEmail(email, password), "Signed in.")}
+            >
               Sign in
             </button>
-            <button type="button" className="btn btn-clay px-5" disabled={busy} onClick={() => run(() => auth.createAccount(email, password), "Account created.")}>
+            <button
+              type="button"
+              className="btn btn-clay px-5"
+              disabled={busy}
+              onClick={() => run(() => auth.createAccount(email, password), "Account created.")}
+            >
               Create account
             </button>
-            <button type="button" className="btn btn-ghost-light px-5" disabled={busy} onClick={() => run(() => auth.signInGoogle(), "Signed in.")}>
+            <button
+              type="button"
+              className="btn btn-ghost-light px-5"
+              disabled={busy}
+              onClick={() => run(() => auth.signInGoogle(), "Signed in.")}
+            >
               Continue with Google
             </button>
           </div>

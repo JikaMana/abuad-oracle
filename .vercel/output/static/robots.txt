@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://abuad.burhantutors.com/sitemap.xml

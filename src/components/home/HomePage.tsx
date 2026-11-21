@@ -1,5 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, CircleCheck, Ellipsis, MoveUpRight, ScanSearch } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  CircleCheck,
+  Ellipsis,
+  MoveUpRight,
+  ScanSearch,
+} from "lucide-react";
 
 const COURSES = [
   ["01", "MTH 101", "Mathematics"],
@@ -46,7 +55,8 @@ export function HomePage() {
               Exam <span>Oracle.</span>
             </h1>
             <p className="abuad-hero-lede">
-              Walk into your next exam knowing where you stand. Practise by topic, get instant feedback, and turn weak spots into a clear study plan.
+              Walk into your next exam knowing where you stand. Practise by topic, get instant
+              feedback, and turn weak spots into a clear study plan.
             </p>
             <div className="abuad-hero-actions">
               <Link className="btn btn-clay px-6 py-3.5" to="/exam-oracle">
@@ -60,7 +70,7 @@ export function HomePage() {
             </div>
             <p className="abuad-hero-note">
               <CircleCheck aria-hidden="true" />
-              <span>Full access is free through 20 November 2026.</span>
+              <span>Full access is free through this semester.</span>
             </p>
             <p className="abuad-hero-note">
               <CircleCheck aria-hidden="true" />
@@ -97,7 +107,11 @@ export function HomePage() {
               </div>
             </div>
           </div>
-          <a href="#oracle" className="abuad-side-note" aria-label="Scroll to learn about Exam Oracle">
+          <a
+            href="#oracle"
+            className="abuad-side-note"
+            aria-label="Scroll to learn about Exam Oracle"
+          >
             <span>01</span>
             <ArrowDownRight aria-hidden="true" />
           </a>
@@ -113,7 +127,9 @@ export function HomePage() {
               <p className="eyebrow">A better way to prepare</p>
               <h2>Practise with a purpose.</h2>
               <p>
-                Exam Oracle turns practice into useful direction. Choose a course and topics, answer CBT-style questions, then use your results and explanations to decide what to work on next.
+                Exam Oracle turns practice into useful direction. Choose a course and topics, answer
+                CBT-style questions, then use your results and explanations to decide what to work
+                on next.
               </p>
               <div className="abuad-oracle-actions">
                 <Link className="btn btn-clay px-6 py-3.5" to="/exam-oracle">
@@ -125,7 +141,10 @@ export function HomePage() {
                 </a>
               </div>
             </div>
-            <div className="abuad-oracle-report" aria-label="What you get from each practice session">
+            <div
+              className="abuad-oracle-report"
+              aria-label="What you get from each practice session"
+            >
               <div className="abuad-report-head">
                 <span>FROM PRACTICE TO PROGRESS</span>
                 <Ellipsis aria-hidden="true" />
@@ -154,7 +173,8 @@ export function HomePage() {
             </div>
           </div>
           <p className="abuad-oracle-footnote">
-            Oracle practice currently covers Mathematics, Physics, Chemistry and Biology. Contact us for details on ABUAD course-specific question coverage.
+            Oracle practice currently covers Mathematics, Physics, Chemistry and Biology. Contact us
+            for details on ABUAD course-specific question coverage.
           </p>
         </section>
 
@@ -178,11 +198,17 @@ export function HomePage() {
               <p className="eyebrow text-clay">Also available</p>
               <h2>One-to-one course support.</h2>
             </div>
-            <p>Alongside Exam Oracle, choose an individual course or combine several for structured online tutorial support.</p>
+            <p>
+              Alongside Exam Oracle, choose an individual course or combine several for structured
+              online tutorial support.
+            </p>
           </div>
           <div className="abuad-course-grid">
             {COURSES.map(([index, code, name]) => (
-              <article key={code} className={`abuad-course${index === "07" ? " abuad-course-last" : ""}`}>
+              <article
+                key={code}
+                className={`abuad-course${index === "07" ? " abuad-course-last" : ""}`}
+              >
                 <span className="abuad-course-index">{index}</span>
                 <div>
                   <h3>{code}</h3>
@@ -194,7 +220,11 @@ export function HomePage() {
           </div>
           <div className="abuad-course-footer">
             <span>One course at a time, or a plan that covers more.</span>
-            <a href="https://wa.me/2348165689362?text=Hello%20Burhan%20Tutors%2C%20I%E2%80%99m%20an%20ABUAD%20100-level%20student." target="_blank" rel="noopener">
+            <a
+              href="https://wa.me/2348165689362?text=Hello%20Burhan%20Tutors%2C%20I%E2%80%99m%20an%20ABUAD%20100-level%20student."
+              target="_blank"
+              rel="noopener"
+            >
               Tell us what you’re taking <ArrowRight aria-hidden="true" />
             </a>
           </div>
@@ -204,7 +234,10 @@ export function HomePage() {
           <div className="abuad-fees-copy">
             <p className="eyebrow text-clay">Tutorial pricing</p>
             <h2>Need live course support?</h2>
-            <p>Tutorial fees are separate from Exam Oracle access. Ask about class schedules and available course bundles.</p>
+            <p>
+              Tutorial fees are separate from Exam Oracle access. Ask about class schedules and
+              available course bundles.
+            </p>
           </div>
           <div className="abuad-fee-detail">
             <span>ABUAD academic course</span>
@@ -216,7 +249,11 @@ export function HomePage() {
                 See plans and details
                 <ArrowUpRight aria-hidden="true" />
               </a>
-              <a href="https://wa.me/2348165689362?text=Hello%20Burhan%20Tutors%2C%20please%20help%20me%20choose%20an%20ABUAD%20100-level%20tutorial%20plan." target="_blank" rel="noopener">
+              <a
+                href="https://wa.me/2348165689362?text=Hello%20Burhan%20Tutors%2C%20please%20help%20me%20choose%20an%20ABUAD%20100-level%20tutorial%20plan."
+                target="_blank"
+                rel="noopener"
+              >
                 Ask us on WhatsApp
               </a>
             </div>

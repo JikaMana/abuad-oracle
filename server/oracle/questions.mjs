@@ -3,7 +3,7 @@
 
 import { PAPER_QUESTIONS } from "./papers.mjs";
 
-export const PROMO_UNTIL = "2026-11-20";
+export const PROMO_UNTIL = "2026-12-30";
 
 export const PAST_QUESTIONS = {
   ...PAPER_QUESTIONS,
