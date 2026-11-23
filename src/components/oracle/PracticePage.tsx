@@ -238,8 +238,20 @@ export function PracticePage() {
                       type="number"
                       min={1}
                       max={practice.maxCount}
-                      value={practice.count}
-                      onChange={(event) => practice.setCount(Number(event.target.value))}
+                      step={1}
+                      value={
+                        practice.count === 0
+                          ? ""
+                          : Math.min(practice.count, practice.maxCount)
+                      }
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        practice.setCount(
+                          value === ""
+                            ? 0
+                            : Math.min(Math.max(1, Number(value)), practice.maxCount),
+                        );
+                      }}
                     />
                     <p className="or-hint">{quota}</p>
                   </div>
@@ -257,7 +269,7 @@ export function PracticePage() {
                     </div>
                     <div>
                       <dt>Questions</dt>
-                      <dd>{practice.count}</dd>
+                      <dd>{practice.effectiveCount}</dd>
                     </div>
                   </dl>
                   <div className="or-meter">
@@ -293,7 +305,7 @@ export function PracticePage() {
               <QuestionCard
                 question={practice.questions[practice.index]}
                 index={practice.index}
-                total={practice.count}
+                total={practice.effectiveCount}
                 loading={practice.loading && !practice.questions[practice.index]}
                 loadNote={practice.loadNote}
                 picked={practice.picked}

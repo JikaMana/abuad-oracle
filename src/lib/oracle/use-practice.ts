@@ -79,6 +79,7 @@ export function usePractice() {
   const used = course ? Number(config?.used?.[course.id] || 0) : 0;
   const remaining = Math.max(0, (config?.freeDaily || 10) - used);
   const maxCount = paid ? config?.maxPerTest || 60 : Math.max(1, remaining);
+  const effectiveCount = Math.min(Math.max(1, count), maxCount);
 
   const refreshConfig = useCallback(async () => {
     const token = await auth.getToken();
@@ -195,7 +196,7 @@ export function usePractice() {
       setNotice("Choose a course and at least one topic.");
       return false;
     }
-    const size = Math.min(Math.max(1, count), maxCount);
+    const size = effectiveCount;
     setNotice("");
     cancelled.current = false;
     generating.current = true;
@@ -267,7 +268,7 @@ export function usePractice() {
       return false;
     }
     return true;
-  }, [auth, course, selectedTopics, count, maxCount]);
+  }, [auth, course, selectedTopics, effectiveCount]);
 
   const answer = useCallback(
     (selected: number) => {
@@ -460,6 +461,7 @@ export function usePractice() {
     setSelectedTopics,
     count,
     setCount,
+    effectiveCount,
     notice,
     phase,
     questions,
