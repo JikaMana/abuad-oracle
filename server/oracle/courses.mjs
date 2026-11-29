@@ -6,7 +6,7 @@ export const COURSES = {
     label: "COS 101",
     name: "Computer Science",
     grounded: false,
-    topics: ["Chapter 1"],
+    topics: ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6"],
     source: GENERIC_RULES,
   },
   "MTH 101": {
