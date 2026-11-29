@@ -2,6 +2,13 @@
 const GENERIC_RULES = `No past-question PDF has been loaded for this course yet. Write questions from the standard first-year (100-level) university syllabus for the course and topics named. Keep them at the difficulty of Nigerian university CBT exams, especially ABUAD 100-level papers. Do not claim they are past questions.`;
 
 export const COURSES = {
+  "COS 101": {
+    label: "COS 101",
+    name: "Computer Science",
+    grounded: false,
+    topics: ["Chapter 1"],
+    source: GENERIC_RULES,
+  },
   "MTH 101": {
     label: "MTH 101",
     name: "Mathematics",

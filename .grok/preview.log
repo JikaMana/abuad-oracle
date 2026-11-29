@@ -1,0 +1,20 @@
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+error when starting preview server:
+Error: Cannot load nitro build info. Make sure to build first.
+    at startPreview (file:///home/asaph/abuad-oracle/node_modules/nitro/dist/_chunks/nitro2.mjs:7:24)
+    at async BasicMinimalPluginContext.configurePreviewServer (file:///home/asaph/abuad-oracle/node_modules/nitro/dist/vite.mjs:140:20)
+    at async preview (file:///home/asaph/abuad-oracle/node_modules/vite/dist/node/chunks/node.js:35765:91)
+    at async CAC.<anonymous> (file:///home/asaph/abuad-oracle/node_modules/vite/dist/node/cli.js:820:18)
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+error when starting preview server:
+Error: Cannot load nitro build info. Make sure to build first.
+    at startPreview (file:///home/asaph/abuad-oracle/node_modules/nitro/dist/_chunks/nitro2.mjs:7:24)
+    at async BasicMinimalPluginContext.configurePreviewServer (file:///home/asaph/abuad-oracle/node_modules/nitro/dist/vite.mjs:140:20)
+    at async preview (file:///home/asaph/abuad-oracle/node_modules/vite/dist/node/chunks/node.js:35765:91)
+    at async CAC.<anonymous> (file:///home/asaph/abuad-oracle/node_modules/vite/dist/node/cli.js:820:18)
