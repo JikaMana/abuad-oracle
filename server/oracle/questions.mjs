@@ -2513,7 +2513,11 @@ function sameAnswer(left, right) {
   if (a === b) return true;
   const leftNumber = bareNumber(left);
   const rightNumber = bareNumber(right);
-  return leftNumber != null && rightNumber != null && leftNumber === rightNumber;
+  if (leftNumber != null && rightNumber != null) return leftNumber === rightNumber;
+  const number = leftNumber ?? rightNumber;
+  const text = String(leftNumber != null ? right : left);
+  if (number == null) return false;
+  return new RegExp(`(?<![\\d.])${String(number).replace(".", "\\.")}(?!\\.?\\d)`).test(text);
 }
 
 function mentionsResult(text, result) {
@@ -2569,13 +2573,10 @@ function workedValues(text) {
   return found.length ? [found[found.length - 1]] : [];
 }
 
-function ensureOption(options, result, preset) {
+function ensureOption(options, result) {
   const hit = options.findIndex((option) => sameAnswer(option, result));
   if (hit >= 0) return { options, answer: hit };
-  const next = options.slice();
-  const slot = Number.isInteger(preset) && preset >= 0 && preset < next.length ? preset : 0;
-  next[slot] = String(result).trim();
-  return { options: next, answer: slot };
+  return null;
 }
 
 function isVerdict(sentence) {
@@ -2593,8 +2594,7 @@ function cleanSteps(steps, result) {
       .filter((sentence) => sentence && !DOUBT.test(sentence) && !isVerdict(sentence));
     if (sentences.length) kept.push(sentences.join(" "));
   }
-  if (!kept.length || !mentionsResult(kept.join(" "), result))
-    kept.push(`The correct answer is ${result}.`);
+  kept.push(`The correct answer is ${result}.`);
   return kept;
 }
 
@@ -2636,11 +2636,11 @@ export function answerFromExplanation(question) {
   const verdict = claims[claims.length - 1];
   const calculated = worked[0];
   if (!calculated && verdict && claims.some((item) => !sameAnswer(item, verdict))) return null;
-  const result =
-    calculated && verdict && !sameAnswer(calculated, verdict) ? calculated : verdict || calculated;
+  if (calculated && verdict && !sameAnswer(calculated, verdict)) return null;
+  const result = verdict || calculated;
   if (!result) return null;
-  const placed = ensureOption(options, result, Number(question?.answer));
-  if (new Set(placed.options.map((option) => option.toLowerCase())).size !== 4) return null;
+  const placed = ensureOption(options, result);
+  if (!placed || new Set(placed.options.map((option) => option.toLowerCase())).size !== 4) return null;
   return {
     answer: placed.answer,
     options: placed.options,

@@ -154,6 +154,33 @@ test("every topic can fill a 3-question batch with labels and unique options", (
   }
 });
 
+test("COS 101 has grounded chapter coverage and aligned answers", () => {
+  const cos = COURSES["COS 101"];
+  assert.equal(cos.grounded, true);
+  assert.deepEqual(cos.topics, [
+    "Chapter 1",
+    "Chapter 2",
+    "Chapter 3",
+    "Chapter 4",
+    "Chapter 5",
+    "Chapter 6",
+  ]);
+
+  for (const topic of cos.topics) {
+    const questions = PAST_QUESTIONS["COS 101"].filter((question) => question.topic === topic);
+    assert.ok(questions.length >= 40, `${topic} should have substantial coverage`);
+    for (const question of questions) {
+      assert.ok(question.options.length === 4);
+      assert.equal(question.options[question.answer] !== undefined, true);
+      assert.equal(
+        alignQuestion(question)?.answer,
+        question.answer,
+        `${question.id} should keep its answer aligned`,
+      );
+    }
+  }
+});
+
 test("MTH 101 mixes one PQ with fresh oracle questions", () => {
   const questions = pickLocalQuestions({
     course: "MTH 101",

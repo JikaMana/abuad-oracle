@@ -5,9 +5,19 @@ export const COURSES = {
   "COS 101": {
     label: "COS 101",
     name: "Computer Science",
-    grounded: false,
+    grounded: true,
     topics: ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6"],
-    source: GENERIC_RULES,
+    source: `ABUAD COS 101 Introduction to Computing and Computer Science question bank.
+
+Use these six chapter topics only:
+- Chapter 1: computing concepts, data representation, algorithms, abstraction, automation, architecture, computing history, computer generations and classifications, Nigerian computing milestones and cloud models.
+- Chapter 2: computer architecture and components, CPU registers, memory hierarchy, instruction cycle, processors, storage, and hardware maintenance.
+- Chapter 3: number systems and conversions, binary arithmetic, logic gates, Boolean algebra, and basic digital-system principles.
+- Chapter 4: computer software, operating systems, system utilities, application software, databases, file organization and software development.
+- Chapter 5: networking, network types and topologies, transmission media, protocols, the Internet, and network security fundamentals.
+- Chapter 6: data and information, data quality and validation, databases and information systems, electronic commerce, privacy, ethics, data protection and social impact.
+
+Use the supplied COS 101 questions for grounded practice where available. Write fresh, syllabus-appropriate variations without claiming that a newly generated item is a verbatim past question.`,
   },
   "MTH 101": {
     label: "MTH 101",
