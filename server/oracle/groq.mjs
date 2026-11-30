@@ -1,8 +1,11 @@
 // @ts-nocheck
 import OpenAI from "openai";
+import { similarPrompt } from "./questions.mjs";
+import { PAPER_QUESTIONS } from "./papers.mjs";
 
 const RESPONSE_HINT = `Return JSON only, with this shape:
 {"questions":[{"topic":"","prompt":"","options":["","","",""],"answer":0,"correct":"","steps":["",""]}]}`;
+const EXAMPLES_PER_TOPIC = 2;
 
 export function groqModel() {
   return (
@@ -32,10 +35,38 @@ export function groqConfigured() {
   return groqKeys().length > 0;
 }
 
+function questionBankExamples({ course, topics, avoid, batch }) {
+  const bank = PAPER_QUESTIONS[course] || [];
+  return topics.flatMap((topic) => {
+    const candidates = bank.filter(
+      (question) =>
+        question.topic === topic &&
+        !(avoid || []).some((prompt) => similarPrompt(question.prompt, prompt)),
+    );
+    if (!candidates.length) return [];
+    const start = ((Math.abs(batch) % candidates.length) * EXAMPLES_PER_TOPIC) % candidates.length;
+    return Array.from(
+      { length: Math.min(EXAMPLES_PER_TOPIC, candidates.length) },
+      (_, index) => candidates[(start + index) % candidates.length],
+    );
+  });
+}
+
 export function buildPrompt({ course, cfg, topics, count, avoid, batch }) {
   const avoidBlock = avoid.length
     ? `\nDo NOT repeat or closely paraphrase these questions already asked:\n${avoid
         .map((item) => `- ${item}`)
+        .join("\n")}\n`
+    : "";
+  const examples = questionBankExamples({ course, topics, avoid, batch });
+  const examplesBlock = examples.length
+    ? `\nQUESTION BANK EXAMPLES:\n${examples
+        .map(
+          (question) =>
+            `- Topic: ${question.topic}\n  Question: ${question.prompt}\n  Options: ${question.options
+              .map((option, index) => `${String.fromCharCode(65 + index)}. ${option}`)
+              .join(" | ")}\n  Correct answer: ${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}\n  Explanation: ${question.steps.join(" ")}`,
+        )
         .join("\n")}\n`
     : "";
   return `You write practice questions for ABUAD (Afe Babalola University) ${course} (${cfg.name}), in the style of Nigerian university computer-based tests (CBT).
@@ -44,7 +75,8 @@ Write exactly ${count} multiple-choice questions on these topics only: ${topics.
 Rules:
 - Exactly 4 options. One of them must be the result you are about to calculate. The other three are typical mistakes.
 - Match the difficulty of ABUAD 100-level CBT papers: short stems, one idea each, a mix of recall and short working.
-- This is set #${batch + 1}. Use fresh numbers and situations. Do not reuse a stem with only a number changed if the method is identical to an avoided question.
+- This is set #${batch + 1}. The question-bank examples below are verified course items. You may return an eligible example exactly as written, preserving its options, correct answer and explanation; otherwise use them as guidance for fresh questions.
+- Do not reuse a stem with only a number changed if the method is identical to an avoided question.
 - Do not choose "answer" first. Solve the question in "steps" until you have one result.
 - One of the 4 options must be exactly that result. The other three are typical mistakes.
 - End "steps" with one sentence in this exact form: The correct answer is <the result you just calculated>.
@@ -62,6 +94,7 @@ ${avoidBlock}
 SOURCE MATERIAL:
 ${cfg.source}
 
+${examplesBlock}
 ${RESPONSE_HINT}`;
 }
 

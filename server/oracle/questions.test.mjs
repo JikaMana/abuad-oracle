@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { COURSES } from "./courses.mjs";
 import { promoActive, promoUntilDate } from "./account.mjs";
-import { handleGenerate } from "./generate.mjs";
+import { acceptQuestions, handleGenerate } from "./generate.mjs";
 import {
   PAST_QUESTIONS,
   pickLocalQuestions,
@@ -10,7 +10,7 @@ import {
   alignQuestion,
   answerFromExplanation,
 } from "./questions.mjs";
-import { groqKeys } from "./groq.mjs";
+import { buildPrompt, groqKeys } from "./groq.mjs";
 
 test("free access runs through 30 December 2026 Lagos time", () => {
   delete process.env.ORACLE_FREE_UNTIL;
@@ -166,10 +166,14 @@ test("COS 101 has grounded chapter coverage and aligned answers", () => {
     "Chapter 6",
   ]);
 
+  const bank = PAST_QUESTIONS["COS 101"];
+  assert.equal(new Set(bank.map((question) => question.id)).size, bank.length);
   for (const topic of cos.topics) {
-    const questions = PAST_QUESTIONS["COS 101"].filter((question) => question.topic === topic);
+    const questions = bank.filter((question) => question.topic === topic);
     assert.ok(questions.length >= 40, `${topic} should have substantial coverage`);
     for (const question of questions) {
+      const chapter = question.id.match(/^cos101-chapter([1-6])-\d+$/)?.[1];
+      assert.equal(question.topic, `Chapter ${chapter}`, `${question.id} chapter tag`);
       assert.ok(question.options.length === 4);
       assert.equal(question.options[question.answer] !== undefined, true);
       assert.equal(
@@ -179,6 +183,58 @@ test("COS 101 has grounded chapter coverage and aligned answers", () => {
       );
     }
   }
+});
+
+test("COS 101 LLM prompt includes relevant question-bank examples", () => {
+  const sample = PAST_QUESTIONS["COS 101"].find((question) => question.topic === "Chapter 1");
+  assert.ok(sample);
+  const prompt = buildPrompt({
+    course: "COS 101",
+    cfg: COURSES["COS 101"],
+    topics: ["Chapter 1"],
+    count: 2,
+    avoid: [],
+    batch: 0,
+  });
+  assert.ok(prompt.includes("QUESTION BANK EXAMPLES"));
+  assert.ok(prompt.includes(sample.prompt));
+  assert.ok(prompt.includes(sample.options[sample.answer]));
+  assert.ok(!prompt.includes("Which statement correctly describes Input unit?"));
+});
+
+test("an exact COS 101 bank question is returned with its canonical answer as a PQ", () => {
+  const sample = PAST_QUESTIONS["COS 101"][0];
+  const [accepted] = acceptQuestions(
+    {
+      questions: [
+        {
+          topic: sample.topic,
+          prompt: sample.prompt,
+          options: [],
+          steps: [],
+        },
+      ],
+    },
+    "COS 101",
+    [sample.topic],
+    [],
+    1,
+  );
+  assert.equal(accepted.origin, "pq");
+  assert.equal(accepted.source, "PQ");
+  assert.deepEqual(accepted.options, sample.options);
+  assert.equal(accepted.answer, sample.answer);
+
+  assert.deepEqual(
+    acceptQuestions(
+      { questions: [{ topic: sample.topic, prompt: sample.prompt }] },
+      "COS 101",
+      [sample.topic],
+      [sample.prompt],
+      1,
+    ),
+    [],
+  );
 });
 
 test("MTH 101 mixes one PQ with fresh oracle questions", () => {

@@ -6170,8 +6170,8 @@ export const PAPER_QUESTIONS = {
       steps: ["A focused dashboard may be more useful"],
     },
     {
-      id: "cos101-chapter6-51",
-      topic: "Chapter 6",
+      id: "cos101-chapter1-51",
+      topic: "Chapter 1",
       prompt:
         "What is the term used to describe the ongoing process of social, political, and economic change brought about by digital technology?",
       options: [
@@ -6184,8 +6184,8 @@ export const PAPER_QUESTIONS = {
       steps: ["The past-question set identifies this as the Digital Revolution"],
     },
     {
-      id: "cos101-chapter6-52",
-      topic: "Chapter 6",
+      id: "cos101-chapter1-52",
+      topic: "Chapter 1",
       prompt: "What was the first digital computer primarily used for during World War II?",
       options: [
         "Business data processing",
@@ -6197,16 +6197,16 @@ export const PAPER_QUESTIONS = {
       steps: ["This is reproduced from the supplied past-question PDF"],
     },
     {
-      id: "cos101-chapter6-53",
-      topic: "Chapter 6",
+      id: "cos101-chapter5-49",
+      topic: "Chapter 5",
       prompt: "The Internet was originally developed as a project for which sector?",
       options: ["Military", "Banking industry", "Education sector", "Government communication"],
       answer: 0,
       steps: ["This is reproduced from the supplied past-question PDF"],
     },
     {
-      id: "cos101-chapter6-54",
-      topic: "Chapter 6",
+      id: "cos101-chapter4-50",
+      topic: "Chapter 4",
       prompt: "What is the main purpose of an operating system?",
       options: [
         "Provide antivirus protection",
@@ -6218,8 +6218,8 @@ export const PAPER_QUESTIONS = {
       steps: ["The operating system manages hardware and software resources"],
     },
     {
-      id: "cos101-chapter6-55",
-      topic: "Chapter 6",
+      id: "cos101-chapter2-49",
+      topic: "Chapter 2",
       prompt: "What is the primary function of RAM in a computer?",
       options: [
         "Temporary storage for data and programs in use",
@@ -6231,16 +6231,16 @@ export const PAPER_QUESTIONS = {
       steps: ["RAM holds active data and instructions temporarily"],
     },
     {
-      id: "cos101-chapter6-56",
-      topic: "Chapter 6",
+      id: "cos101-chapter2-50",
+      topic: "Chapter 2",
       prompt: "Which of the following is an example of secondary storage?",
       options: ["Cache memory", "RAM", "Hard Disk Drive (HDD)", "ROM"],
       answer: 2,
       steps: ["An HDD is secondary storage"],
     },
     {
-      id: "cos101-chapter6-57",
-      topic: "Chapter 6",
+      id: "cos101-chapter5-50",
+      topic: "Chapter 5",
       prompt: "The World Wide Web (WWW) consists of:",
       options: [
         "A network of online shopping sites",
@@ -6252,24 +6252,24 @@ export const PAPER_QUESTIONS = {
       steps: ["This is reproduced from the supplied past-question PDF"],
     },
     {
-      id: "cos101-chapter6-58",
-      topic: "Chapter 6",
+      id: "cos101-chapter5-51",
+      topic: "Chapter 5",
       prompt: "What type of network is confined to a single building or group of buildings?",
       options: ["GAN", "WAN", "MAN", "LAN"],
       answer: 3,
       steps: ["A Local Area Network covers a limited local area"],
     },
     {
-      id: "cos101-chapter6-59",
-      topic: "Chapter 6",
+      id: "cos101-chapter1-53",
+      topic: "Chapter 1",
       prompt: "Which generation of computers introduced transistors?",
       options: ["Fourth Generation", "Second Generation", "Third Generation", "First Generation"],
       answer: 1,
       steps: ["Transistors define the second generation"],
     },
     {
-      id: "cos101-chapter6-60",
-      topic: "Chapter 6",
+      id: "cos101-chapter2-51",
+      topic: "Chapter 2",
       prompt:
         "In a computer, what component is responsible for performing arithmetic and logical operations?",
       options: ["RAM", "Arithmetic Logic Unit (ALU)", "Hard Drive", "Control Unit"],
@@ -6277,8 +6277,8 @@ export const PAPER_QUESTIONS = {
       steps: ["The ALU performs arithmetic and logical comparisons"],
     },
     {
-      id: "cos101-chapter6-61",
-      topic: "Chapter 6",
+      id: "cos101-chapter4-51",
+      topic: "Chapter 4",
       prompt:
         "Which type of software is used to perform specific tasks for users, such as word processing?",
       options: ["Firmware", "System Software", "Application Software", "Utility Software"],
@@ -6286,8 +6286,8 @@ export const PAPER_QUESTIONS = {
       steps: ["Application software performs user-oriented tasks"],
     },
     {
-      id: "cos101-chapter6-62",
-      topic: "Chapter 6",
+      id: "cos101-chapter4-52",
+      topic: "Chapter 4",
       prompt: "What is the role of an interpreter in programming?",
       options: [
         "Encrypts data for security purposes",
@@ -6299,24 +6299,24 @@ export const PAPER_QUESTIONS = {
       steps: ["An interpreter translates and executes code statement by statement"],
     },
     {
-      id: "cos101-chapter6-63",
-      topic: "Chapter 6",
+      id: "cos101-chapter3-48",
+      topic: "Chapter 3",
       prompt: "What is an example of an impact printer?",
       options: ["Dot Matrix Printer", "Inkjet Printer", "Thermal Printer", "Laser Printer"],
       answer: 0,
       steps: ["Dot matrix printers use pins striking an inked ribbon"],
     },
     {
-      id: "cos101-chapter6-64",
-      topic: "Chapter 6",
+      id: "cos101-chapter5-52",
+      topic: "Chapter 5",
       prompt: "A device used to connect multiple computers within a network is called a:",
       options: ["Keyboard", "Router", "Modem", "Monitor"],
       answer: 1,
       steps: ["A router connects networks and forwards traffic between them"],
     },
     {
-      id: "cos101-chapter6-65",
-      topic: "Chapter 6",
+      id: "cos101-chapter1-54",
+      topic: "Chapter 1",
       prompt:
         "What is a primary characteristic of artificial intelligence (AI) in the fifth generation of computers?",
       options: [
@@ -6329,16 +6329,16 @@ export const PAPER_QUESTIONS = {
       steps: ["The supplied question emphasizes parallel processing and learning"],
     },
     {
-      id: "cos101-chapter6-66",
-      topic: "Chapter 6",
+      id: "cos101-chapter3-49",
+      topic: "Chapter 3",
       prompt: "Which of the following is NOT an example of an input device?",
       options: ["Printer", "Mouse", "Keyboard", "Microphone"],
       answer: 0,
       steps: ["A printer is an output device"],
     },
     {
-      id: "cos101-chapter6-67",
-      topic: "Chapter 6",
+      id: "cos101-chapter2-52",
+      topic: "Chapter 2",
       prompt: "What does the acronym CPU stand for?",
       options: [
         "Central Program Unit",
@@ -6350,16 +6350,16 @@ export const PAPER_QUESTIONS = {
       steps: ["CPU means Central Processing Unit"],
     },
     {
-      id: "cos101-chapter6-68",
-      topic: "Chapter 6",
+      id: "cos101-chapter2-53",
+      topic: "Chapter 2",
       prompt: "What is the smallest unit of digital data?",
       options: ["Megabyte", "Kilobyte", "Bit", "Byte"],
       answer: 2,
       steps: ["A bit represents a single binary state"],
     },
     {
-      id: "cos101-chapter6-69",
-      topic: "Chapter 6",
+      id: "cos101-chapter5-53",
+      topic: "Chapter 5",
       prompt: "What is the function of a firewall in computer security?",
       options: [
         "Store data securely",
@@ -6371,8 +6371,8 @@ export const PAPER_QUESTIONS = {
       steps: ["A firewall filters network traffic according to security rules"],
     },
     {
-      id: "cos101-chapter6-70",
-      topic: "Chapter 6",
+      id: "cos101-chapter4-53",
+      topic: "Chapter 4",
       prompt: "What does an operating system's file management system do?",
       options: [
         "Manages memory allocation",

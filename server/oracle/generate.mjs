@@ -22,6 +22,7 @@ import {
   pickLocalQuestions,
   similarPrompt,
 } from "./questions.mjs";
+import { PAPER_QUESTIONS } from "./papers.mjs";
 
 function shuffleOptions(question) {
   const order = question.options.map((_, index) => index);
@@ -36,12 +37,29 @@ function shuffleOptions(question) {
   };
 }
 
-function acceptQuestions(parsed, topics, avoid, limit) {
+function promptKey(prompt) {
+  return String(prompt).trim().toLowerCase().replace(/\s+/g, " ").replace(/[?.!]+$/, "");
+}
+
+export function acceptQuestions(parsed, course, topics, avoid, limit) {
   const seen = new Set((avoid || []).map((item) => String(item).toLowerCase()));
   const accepted = [];
   for (const question of Array.isArray(parsed?.questions) ? parsed.questions : []) {
     if (!question || typeof question.prompt !== "string" || !question.prompt.trim()) continue;
     if (!topics.includes(question.topic)) continue;
+    const prompt = question.prompt.trim();
+    const key = promptKey(prompt);
+    const bankQuestion = (PAPER_QUESTIONS[course] || []).find(
+      (item) => item.topic === question.topic && promptKey(item.prompt) === key,
+    );
+    if (!isFresh(prompt, avoid) || seen.has(prompt.toLowerCase())) continue;
+    if ((avoid || []).some((item) => similarPrompt(prompt, item))) continue;
+    if (bankQuestion) {
+      seen.add(prompt.toLowerCase());
+      accepted.push(labelQuestion({ ...bankQuestion, origin: "pq" }));
+      if (accepted.length >= limit) break;
+      continue;
+    }
     if (!Array.isArray(question.options) || question.options.length !== 4) continue;
     if (!question.options.every((option) => typeof option === "string" && option.trim())) continue;
     if (new Set(question.options.map((option) => option.trim().toLowerCase())).size !== 4) continue;
@@ -54,14 +72,11 @@ function acceptQuestions(parsed, topics, avoid, limit) {
     }
     const verified = answerFromExplanation(question);
     if (!verified) continue;
-    if (!isFresh(question.prompt, avoid) || seen.has(question.prompt.trim().toLowerCase()))
-      continue;
-    if ((avoid || []).some((item) => similarPrompt(question.prompt, item))) continue;
-    seen.add(question.prompt.trim().toLowerCase());
+    seen.add(prompt.toLowerCase());
     accepted.push(
       labelQuestion({
         topic: question.topic,
-        prompt: question.prompt.trim(),
+        prompt,
         options: verified.options,
         answer: verified.answer,
         steps: verified.steps,
@@ -191,7 +206,7 @@ export async function handleGenerate(req, user) {
         buildPrompt({ course: input.course, cfg, topics, count: allowed, avoid, batch }),
       );
       if (result.parsed) {
-        questions = acceptQuestions(result.parsed, topics, avoid, allowed);
+        questions = acceptQuestions(result.parsed, input.course, topics, avoid, allowed);
       } else {
         console.error("Groq unavailable", result.error);
         fallback = true;

@@ -9,15 +9,15 @@ export const COURSES = {
     topics: ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6"],
     source: `ABUAD COS 101 Introduction to Computing and Computer Science question bank.
 
-Use these six chapter topics only:
-- Chapter 1: computing concepts, data representation, algorithms, abstraction, automation, architecture, computing history, computer generations and classifications, Nigerian computing milestones and cloud models.
-- Chapter 2: computer architecture and components, CPU registers, memory hierarchy, instruction cycle, processors, storage, and hardware maintenance.
-- Chapter 3: number systems and conversions, binary arithmetic, logic gates, Boolean algebra, and basic digital-system principles.
-- Chapter 4: computer software, operating systems, system utilities, application software, databases, file organization and software development.
-- Chapter 5: networking, network types and topologies, transmission media, protocols, the Internet, and network security fundamentals.
-- Chapter 6: data and information, data quality and validation, databases and information systems, electronic commerce, privacy, ethics, data protection and social impact.
+The supplied bank is organized into these chapters. Keep each question within the selected chapter and use the supplied examples as the factual scope:
+- Chapter 1: meaning and purpose of computing; algorithms, abstraction, automation and data representation; early calculating devices, pioneers and wartime computers; computer generations and types; Nigerian computing and telecom milestones; personal, server, mainframe, cloud and mobile computing.
+- Chapter 2: computer system components; CPU, control unit, ALU and registers; instruction cycle; RAM and memory hierarchy; binary data units and conversions; storage media and access; power, peripherals and safe hardware handling.
+- Chapter 3: input, output and storage peripherals; scanners and recognition technologies; biometrics; displays and printers; ports and short-range/wireless communication; ergonomics, accessibility and electronic waste.
+- Chapter 4: hardware, software and humanware; system and application software; operating-system responsibilities; programming languages and translators; utilities, malware and security practices; licensing, compatibility, booting, maintenance and troubleshooting.
+- Chapter 5: productivity software and its basic units; Internet and WWW basics, LANs, routers and firewalls; electronic health records; CAD, CAE and CAM; precision agriculture; Nigerian digital identity, payment and public-service systems; CBT and text-similarity tools; AI, IoT, blockchain and quantum-computing applications; connectivity and power constraints.
+- Chapter 6: data, information, knowledge and wisdom; the data-processing cycle and processing modes; information quality; validation and verification; data hierarchy and relational database concepts; data protection, access controls, breach response and NDPA 2023; reports and dashboards.
 
-Use the supplied COS 101 questions for grounded practice where available. Write fresh, syllabus-appropriate variations without claiming that a newly generated item is a verbatim past question.`,
+Use the supplied COS 101 question bank for grounded practice. Prefer fresh questions, but an eligible bank question may be returned verbatim. Do not extend beyond the selected chapter or claim a newly written variation is a verbatim past question.`,
   },
   "MTH 101": {
     label: "MTH 101",
